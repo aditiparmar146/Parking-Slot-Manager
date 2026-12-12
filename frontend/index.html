@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ParkEase | Parking Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2>ParkEase</h2>
+
+        <nav>
+            <a href="#dashboard" class="active">Dashboard</a>
+            <a href="#vehicles">Vehicles</a>
+            <a href="#parking-slots">Parking Slots</a>
+            <a href="#parking-records">Parking Records</a>
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+        <!-- HEADER -->
+        <header>
+            <div>
+                <h1>Parking Dashboard</h1>
+                <p>Manage your parking operations</p>
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD STATISTICS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total Slots</h3>
+                <p id="total-slots">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Occupied Slots</h3>
+                <p id="occupied-slots">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Available Slots</h3>
+                <p id="available-slots">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Registered Vehicles</h3>
+                <p id="vehicle-count">0</p>
+            </div>
+
+        </section>
+
+
+        <!-- PARKING SLOTS -->
+        <section class="content-card" id="parking-slots">
+
+            <h2>Parking Slots</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Slot ID</th>
+                        <th>Slot Number</th>
+                        <th>Slot Type</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="parking-slots-table-body">
+
+                    <tr>
+                        <td colspan="4">Loading parking slots...</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- REGISTERED VEHICLES -->
+        <section class="content-card" id="vehicles">
+
+            <h2>Registered Vehicles</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Vehicle ID</th>
+                        <th>Vehicle Number</th>
+                        <th>Vehicle Type</th>
+                    </tr>
+                </thead>
+
+                <tbody id="vehicle-table-body">
+
+                    <tr>
+                        <td colspan="3">Loading vehicles...</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- PARKING RECORDS -->
+        
+<section class="content-card" id="parking-records">
+
+    <h2>Parking Records</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Record ID</th>
+                <th>Vehicle Number</th>
+                <th>Parking Slot</th>
+                <th>Entry Time</th>
+                <th>Exit Time</th>
+                <th>Parking Fee</th>
+            </tr>
+        </thead>
+
+        <tbody id="parking-records-table-body">
+
+            <tr>
+                <td colspan="6">Loading parking records...</td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</section>
+
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
