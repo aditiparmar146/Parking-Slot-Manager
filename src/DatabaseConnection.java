@@ -1,3 +1,4 @@
+
 import java.io.FileInputStream;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -7,17 +8,25 @@ public class DatabaseConnection {
 
     public static Connection getConnection() throws Exception {
 
-        Properties properties = new Properties();
+        String url = System.getenv("DB_URL");
+        String user = System.getenv("DB_USER");
+        String password = System.getenv("DB_PASSWORD");
 
-        FileInputStream file =
-                new FileInputStream("db.properties");
+        // Use db.properties when running locally
+        if (url == null || user == null || password == null) {
 
-        properties.load(file);
-        file.close();
+            Properties properties = new Properties();
 
-        String url = properties.getProperty("db.url");
-        String user = properties.getProperty("db.user");
-        String password = properties.getProperty("db.password");
+            try (FileInputStream file =
+                    new FileInputStream("db.properties")) {
+
+                properties.load(file);
+            }
+
+            url = properties.getProperty("db.url");
+            user = properties.getProperty("db.user");
+            password = properties.getProperty("db.password");
+        }
 
         return DriverManager.getConnection(url, user, password);
     }
