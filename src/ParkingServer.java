@@ -11,9 +11,15 @@ public class ParkingServer {
 
     public static void main(String[] args) throws IOException {
 
-        HttpServer server = HttpServer.create(
-                new InetSocketAddress(8080), 0
-        );
+        String port = System.getenv("PORT");
+
+int serverPort = (port != null && !port.isEmpty())
+        ? Integer.parseInt(port)
+        : 8080;
+
+HttpServer server = HttpServer.create(
+    new InetSocketAddress(serverPort), 0
+);
 
         server.createContext("/vehicles", exchange -> {
 
